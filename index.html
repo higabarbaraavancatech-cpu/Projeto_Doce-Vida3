@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doce Vida - Doces e Salgados</title>
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variáveis de Cores (Suportando Modo Claro e Escuro) */
+        :root {
+            --primary-color: #ff6b81;
+            --secondary-color: #f8a5c2;
+            --dark-color: #2f3542;
+            --light-color: #f1f2f6;
+            --white: #ffffff;
+            
+            /* Cores padrão do Tema Claro */
+            --bg-color: #faf8f6;
+            --card-bg: #ffffff;
+            --text-color: #2f3542;
+            --nav-bg: #ffffff;
+            --border-color: #eee;
+            --chat-user-bg: #00bcd4;
+            --chat-bot-bg: #e1f5fe;
+            --chat-bot-text: #2f3542;
+        }
+
+        /* Cores do Tema Escuro */
+        body.dark-theme {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #fafafa;
+            --nav-bg: #1e1e1e;
+            --border-color: #333333;
+            --chat-bot-bg: #2d3748;
+            --chat-bot-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--nav-bg);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Controle de Leitor de Voz --- */
+        .voice-control-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--bg-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .voice-select {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .voice-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.15);
+        }
+
+        /* Botão Tema Escuro */
+        .theme-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            margin-top: 80px;
+            height: 40vh;
+            background: linear-gradient(rgba(255, 107, 129, 0.1), rgba(248, 165, 194, 0.2)), url('https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* --- Main Content & Grid --- */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 32px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* --- Product Cards --- */
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 129, 0.2);
+        }
+
+        /* Botão Ouvir no Card */
+        .card-voice-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .card-voice-btn:hover {
+            transform: scale(1.1);
+            background-color: var(--white);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .qty-btn {
+            background-color: var(--secondary-color);
+            border: none;
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 5px;
+            font-size: 16px;
+            padding: 3px;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff4757;
+        }
+
+        /* --- Carrinho Flutuante --- */
+        .cart-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .cart-widget:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal do Carrinho */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cart-content {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-finalize {
+            background-color: #25d366;
+            color: var(--white);
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Chatbot Widget --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+        }
+
+        .chat-button {
+            background-color: #00bcd4;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .chat-box {
+            display: none;
+            position: absolute;
+            bottom: 75px;
+            left: 0;
+            width: 320px;
+            height: 400px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-header {
+            background-color: #00bcd4;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: var(--bg-color);
+        }
+
+        .message {
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+            font-size: 14px;
+        }
+
+        .msg-bot {
+            background-color: var(--chat-bot-bg);
+            color: var(--chat-bot-text);
+            align-self: flex-start;
+        }
+
+        .msg-user {
+            background-color: var(--chat-user-bg);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+            padding: 10px;
+            background-color: var(--card-bg);
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 20px;
+            padding: 8px 15px;
+            outline: none;
+        }
+
+        .chat-send {
+            background: none;
+            border: none;
+            color: #00bcd4;
+            font-size: 20px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* --- Modal Promoção (Sair) --- */
+        .promo-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .promo-content {
+            background: radial-gradient(circle, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-promo {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .promo-title {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .promo-discount {
+            font-size: 60px;
+            font-weight: 900;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            margin: 15px 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-icon {
+            color: #ffffff;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+
+        .social-icon:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 120px;
+                left: 0;
+                width: 100%;
+                background-color: var(--card-bg);
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                text-align: center;
+                border-bottom: 1px solid var(--border-color);
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo" id="logo-text">
+                <i class="fa-solid fa-cookie-bite"></i> Doce Vida
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#doces">Doces</a></li>
+                <li><a href="#salgados">Salgados</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Controle de Leitura de Voz -->
+                <div class="voice-control-container">
+                    <button class="voice-btn" onclick="speakPageIntroduction()" title="Ouvir introdução da loja">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </button>
+                    <select id="voice-gender" class="voice-select" title="Escolher Gênero da Voz">
+                        <option value="female">Voz Feminina</option>
+                        <option value="male">Voz Masculina</option>
+                    </select>
+                    <button class="voice-btn" onclick="stopSpeaking()" title="Parar Leitura" style="color: #ff4757;">
+                        <i class="fa-solid fa-circle-stop"></i>
+                    </button>
+                </div>
+
+                <!-- Botão de Modo Escuro -->
+                <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Alternar Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <!-- Menu Hambúrguer -->
+                <div class="hamburger" id="hamburger-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <h1 id="hero-title">O sabor que alegra o seu dia!</h1>
+    </section>
+
+    <div class="container">
+        
+        <!-- Seção Doces -->
+        <h2 class="section-title" id="doces">Nossos Doces</h2>
+        <div class="products-grid">
+            <!-- Doce 1 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Brigadeiro Gourmet', '4 reais e 50 centavos')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=500&q=80" alt="Brigadeiro Gourmet" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Brigadeiro Gourmet</h3>
+                    <p class="product-price">R$ 4,50</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('doc-1', -1)">-</button>
+                        <input type="number" id="doc-1" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('doc-1', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Brigadeiro Gourmet', 4.50, 'doc-1')">Adicionar</button>
+                </div>
+            </div>
+            <!-- Doce 2 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Fatia Red Velvet', '12 reais')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=80" alt="Fatia de Red Velvet" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Fatia Red Velvet</h3>
+                    <p class="product-price">R$ 12,00</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('doc-2', -1)">-</button>
+                        <input type="number" id="doc-2" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('doc-2', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Fatia Red Velvet', 12.00, 'doc-2')">Adicionar</button>
+                </div>
+            </div>
+            <!-- Doce 3 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Donuts Clássico', '8 reais')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80" alt="Donuts Clássico" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Donuts Clássico</h3>
+                    <p class="product-price">R$ 8,00</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('doc-3', -1)">-</button>
+                        <input type="number" id="doc-3" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('doc-3', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Donuts Clássico', 8.00, 'doc-3')">Adicionar</button>
+                </div>
+            </div>
+            <!-- Doce 4 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Croissant de Chocolate', '10 reais')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" alt="Croissant de Chocolate" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Croissant Chocolate</h3>
+                    <p class="product-price">R$ 10,00</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('doc-4', -1)">-</button>
+                        <input type="number" id="doc-4" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('doc-4', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Croissant Chocolate', 10.00, 'doc-4')">Adicionar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção Salgados -->
+        <h2 class="section-title" id="salgados">Nossos Salgados</h2>
+        <div class="products-grid">
+            <!-- Salgado 1 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Coxinha de Frango', '6 reais')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=500&q=80" alt="Coxinha de Frango" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Coxinha de Frango</h3>
+                    <p class="product-price">R$ 6,00</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('sal-1', -1)">-</button>
+                        <input type="number" id="sal-1" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('sal-1', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Coxinha de Frango', 6.00, 'sal-1')">Adicionar</button>
+                </div>
+            </div>
+            <!-- Salgado 2 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Pão de Queijo', '4 reais')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=500&q=80" alt="Pão de Queijo" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Pão de Queijo</h3>
+                    <p class="product-price">R$ 4,00</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('sal-2', -1)">-</button>
+                        <input type="number" id="sal-2" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('sal-2', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Pão de Queijo', 4.00, 'sal-2')">Adicionar</button>
+                </div>
+            </div>
+            <!-- Salgado 3 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Empada de Palmito', '7 reais')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=500&q=80" alt="Empada de Palmito" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Empada de Palmito</h3>
+                    <p class="product-price">R$ 7,00</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('sal-3', -1)">-</button>
+                        <input type="number" id="sal-3" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('sal-3', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Empada de Palmito', 7.00, 'sal-3')">Adicionar</button>
+                </div>
+            </div>
+            <!-- Salgado 4 -->
+            <div class="product-card">
+                <button class="card-voice-btn" onclick="speakProduct('Kibe Especial', '6 reais e 50 centavos')" title="Ouvir produto"><i class="fa-solid fa-volume-high"></i></button>
+                <img src="https://images.unsplash.com/photo-1628191139360-408a0649219a?auto=format&fit=crop&w=500&q=80" alt="Kibe Especial" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Kibe Especial</h3>
+                    <p class="product-price">R$ 6,50</p>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty('sal-4', -1)">-</button>
+                        <input type="number" id="sal-4" class="qty-input" value="1" min="1">
+                        <button class="qty-btn" onclick="changeQty('sal-4', 1)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart('Kibe Especial', 6.50, 'sal-4')">Adicionar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrinho Flutuante -->
+    <div class="cart-widget" onclick="toggleCartModal()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-counter">0 Itens - R$ 0,00</span>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-content">
+            <span class="close-cart" onclick="toggleCartModal()">&times;</span>
+            <h2>Seu Carrinho</h2>
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid var(--border-color);">
+            <div id="cart-items-list">
+                <p style="text-align: center; color: #888;">Seu carrinho está vazio.</p>
+            </div>
+            <div style="margin-top: 20px; display: flex; justify-content: space-between; font-weight: bold; font-size: 18px;">
+                <span>Total:</span>
+                <span id="cart-total-price">R$ 0,00</span>
+            </div>
+            <button class="btn-finalize" onclick="finalizeOrder()">
+                <i class="fa-brands fa-whatsapp"></i> Finalizar pelo WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" onclick="toggleChat()"><i class="fa-solid fa-comments"></i></div>
+        <div class="chat-box" id="chat-box">
+            <div class="chat-header">
+                <span>Atendente Doce Vida</span>
+                <span style="cursor: pointer" onclick="toggleChat()">&times;</span>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Digite aqui..." onkeypress="handleChatKey(event)">
+                <button class="chat-send" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Promoção (Sair da Página) -->
+    <div class="promo-modal" id="promo-modal">
+        <div class="promo-content">
+            <span class="close-promo" onclick="closePromoModal()">&times;</span>
+            <div class="promo-title">NÃO VÁ EMBORA! 😭</div>
+            <p>Garanta seus doces e salgados com uma condition super especial:</p>
+            <div class="promo-discount">30% OFF</div>
+            <p>Use o cupom: <strong>DOCE30</strong> no fechamento do seu pedido!</p>
+            <button class="add-to-cart" style="background-color: white; color: var(--primary-color); margin-top: 20px;" onclick="closePromoModal()">Quero Aproveitar!</button>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="social-media">
+            <a href="https://instagram.com" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://facebook.com" target="_blank" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+        <p>Feito por <strong>Barbara Higa</strong> | &copy; 2026 Doce Vida. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Widget VLibras Oficial Ativo -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div vw-plugin-top-wrapper></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <!-- Scripts de Funcionalidade da Loja -->
+    <script>
+        // --- Mecanismo de Leitura de Tela (TTS) ---
+        let speechSynth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        function getSelectedVoice() {
+            if (!speechSynth) return null;
+            const voices = speechSynth.getVoices();
+            const genderSetting = document.getElementById('voice-gender').value;
+            
+            // Filtra as vozes em Português do Brasil
+            const ptBrVoices = voices.filter(voice => voice.lang.includes('pt-BR'));
+            
+            if (ptBrVoices.length === 0) return null;
+
+            // Tenta encontrar vozes com características específicas do navegador
+            if (genderSetting === 'male') {
+                // Procura nomes comuns masculinos ou chaves específicas do Windows/Google
+                return ptBrVoices.find(v => v.name.toLowerCase().includes('daniel') || v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('masculino')) || ptBrVoices[0];
+            } else {
+                // Procura nomes comuns femininos ou chaves específicas
+                return ptBrVoices.find(v => v.name.toLowerCase().includes('maria') || v.name.toLowerCase().includes('luciana') || v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('feminino') || v.name.toLowerCase().includes('google')) || ptBrVoices[0];
+            }
+        }
+
+        function speakText(text) {
+            if (!speechSynth) {
+                alert("O seu navegador não suporta leitura de tela nativa.");
+                return;
+            }
+            
+            stopSpeaking(); // Cancela falas anteriores em execução
+
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            const voice = getSelectedVoice();
+            if (voice) {
+                currentUtterance.voice = voice;
+            }
+            
+            currentUtterance.lang = 'pt-BR';
+            currentUtterance.rate = 1.0; // Velocidade padrão de reprodução
+            speechSynth.speak(currentUtterance);
+        }
+
+        function stopSpeaking() {
+            if (speechSynth && speechSynth.speaking) {
+                speechSynth.cancel();
+            }
+        }
+
+        // Leitura de Introdução da Página
+        function speakPageIntroduction() {
+            const introText = "Bem-vindo à Doce Vida, a sua loja favorita de doces e salgados gourmet. Desenvolvido por Barbara Higa. Selecione o seu doce ou salgado preferido, controle a quantidade e clique em Adicionar para colocar os itens no seu carrinho de compras.";
+            speakText(introText);
+        }
+
+        // Leitura Individual de Produto
+        function speakProduct(name, priceDescription) {
+            const text = `Produto: ${name}. Valor unitário: ${priceDescription}.`;
+            speakText(text);
+        }
+
+        // Recarrega vozes se mudarem no sistema
+        if (speechSynth) {
+            speechSynth.onvoiceschanged = () => {};
+        }
+
+
+        // --- Demais recursos da Loja ---
+
+        // Função para Alternar Modo Claro / Modo Escuro
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const themeBtnIcon = document.querySelector('#theme-toggle i');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeBtnIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                themeBtnIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        // Menu Hambúrguer Responsivo
+        const hamburger = document.getElementById('hamburger-menu');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Controle de Quantidade Individual nos Cards
+        function changeQty(id, value) {
+            const input = document.getElementById(id);
+            let current = parseInt(input.value);
+            current += value;
+            if(current < 1) current = 1;
+            input.value = current;
+        }
+
+        // Carrinho de Compras
+        let cart = [];
+
+        function addToCart(name, price, qtyInputId) {
+            const qtyInput = document.getElementById(qtyInputId);
+            const quantity = parseInt(qtyInput.value);
+            
+            // Verificar se o item já está no carrinho
+            const existingItem = cart.find(item => item.name === name);
+            if(existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({ name, price, quantity });
+            }
+
+            // Resetar a quantidade do card para 1
+            qtyInput.value = 1;
+            updateCart();
+            alert(`${name} adicionado ao carrinho!`);
+        }
+
+        function updateCart() {
+            const cartCounter = document.getElementById('cart-counter');
+            const cartTotal = document.getElementById('cart-total-price');
+            const cartList = document.getElementById('cart-items-list');
+            
+            let totalItems = 0;
+            let totalPrice = 0;
+            cartList.innerHTML = '';
+
+            if(cart.length === 0) {
+                cartList.innerHTML = '<p style="text-align: center; color: #888;">Seu carrinho está vazio.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    totalItems += item.quantity;
+                    totalPrice += (item.price * item.quantity);
+
+                    cartList.innerHTML += `
+                        <div class="cart-item">
+                            <div>
+                                <strong>${item.name}</strong><br>
+                                <small>Qtd: ${item.quantity} x R$ ${item.price.toFixed(2)}</small>
+                            </div>
+                            <div>
+                                <span>R$ ${(item.price * item.quantity).toFixed(2)}</span>
+                                <i class="fa-solid fa-trash-can" style="color: red; cursor: pointer; margin-left: 10px;" onclick="removeFromCart(${index})"></i>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            cartCounter.innerText = `${totalItems} Itens - R$ ${totalPrice.toFixed(2)}`;
+            cartTotal.innerText = `R$ ${totalPrice.toFixed(2)}`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Finalizar Pedido e Enviar via WhatsApp
+        function finalizeOrder() {
+            if(cart.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            let message = "*Novo Pedido - Doce Vida*\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                message += `${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+                total += (item.price * item.quantity);
+            });
+
+            message += `\n*Total: R$ ${total.toFixed(2)}*`;
+            
+            // Substitua pelo seu número de WhatsApp de preferência (DDI + DDD + Número)
+            const whatsappNumber = "5511999999999"; 
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`, '_blank');
+        }
+
+        // --- Chatbot ---
+        let chatStep = 0;
+        let userName = "";
+
+        function toggleChat() {
+            const chatBox = document.getElementById('chat-box');
+            if(chatBox.style.display === 'flex') {
+                chatBox.style.display = 'none';
+            } else {
+                chatBox.style.display = 'flex';
+                if(chatStep === 0) {
+                    botSpeak("Olá, seja bem-vindo!");
+                    setTimeout(() => {
+                        botSpeak("Qual seu Nome?");
+                        chatStep = 1;
+                    }, 800);
+                }
+            }
+        }
+
+        function handleChatKey(e) {
+            if(e.key === 'Enter') sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if(!text) return;
+
+            userSpeak(text);
+            input.value = "";
+
+            setTimeout(() => {
+                handleChatFlow(text);
+            }, 800);
+        }
+
+        function userSpeak(text) {
+            const msgs = document.getElementById('chat-messages');
+            msgs.innerHTML += `<div class="message msg-user">${text}</div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        // O bot fala por texto e áudio caso as vozes estejam ativas
+        function botSpeak(text) {
+            const msgs = document.getElementById('chat-messages');
+            // Remove as tags de formatação HTML antes de mandar ler
+            const textToSpeak = text.replace(/<[^>]*>/g, "");
+            
+            msgs.innerHTML += `<div class="message msg-bot">${text}</div>`;
+            msgs.scrollTop = msgs.scrollHeight;
+            
+            speakText(textToSpeak);
+        }
+
+        function handleChatFlow(text) {
+            if (chatStep === 1) {
+                userName = text;
+                botSpeak(`Olá, ${userName}!`);
+                setTimeout(() => {
+                    sendMenuOptions();
+                    chatStep = 2;
+                }, 800);
+            } else if (chatStep === 2) {
+                switch(text) {
+                    case "1":
+                        botSpeak("Você pode conferir nossos deliciosos Doces e Salgados na nossa vitrine principal! Role para baixo na página.");
+                        setTimeout(() => sendMenuOptions(), 1500);
+                        break;
+                    case "2":
+                        botSpeak("Para fazer um pedido, basta clicar em 'Adicionar' nos seus produtos favoritos e depois clicar no botão flutuante de Carrinho de Compras!");
+                        setTimeout(() => sendMenuOptions(), 1500);
+                        break;
+                    case "3":
+                        botSpeak("Você pode nos enviar um e-mail para: contato@docevida.com.br. Responderemos o mais breve possível!");
+                        setTimeout(() => sendMenuOptions(), 1500);
+                        break;
+                    case "4":
+                        botSpeak("Estamos transferindo você para um de nossos colaboradores humanos... Aguarde um momento.");
+                        setTimeout(() => {
+                            window.open("https://wa.me/5511999999999?text=Gostaria%20de%20falar%20com%20atendente", "_blank");
+                        }, 1000);
+                        break;
+                    case "5":
+                        botSpeak("Obrigado pelo seu contato! Tenha um dia muito Doce! 😊");
+                        chatStep = 0;
+                        break;
+                    default:
+                        botSpeak("Opção inválida. Por favor, escolha uma opção de 1 a 5.");
+                        setTimeout(() => sendMenuOptions(), 1000);
+                }
+            }
+        }
+
+        function sendMenuOptions() {
+            botSpeak("O que você deseja?<br><br>1 - Menu Produtos<br>2 - Fazer Pedido<br>3 - Enviar e-mail<br>4 - Falar com um humano<br>5 - Sair");
+        }
+
+        // --- Modal de Intenção de Saída ---
+        let promoShown = false;
+        document.addEventListener("mouseleave", function(e){
+            // Identifica quando o cursor sai do topo da viewport (sinal de fechar a aba ou janela)
+            if(e.clientY < 0 && !promoShown) {
+                document.getElementById('promo-modal').style.display = 'flex';
+                promoShown = true;
+                speakText("Não vá embora! Garanta seus doces e salgados com uma condição super especial: 30% de desconto com o cupom DOCE30.");
+            }
+        });
+
+        function closePromoModal() {
+            document.getElementById('promo-modal').style.display = 'none';
+            stopSpeaking();
+        }
+    </script>
+</body>
+</html>
